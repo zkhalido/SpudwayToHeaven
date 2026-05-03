@@ -40,7 +40,7 @@ export default function HeroSection() {
             <span>Bosphorus Rock Food Truck</span>
             <Sparkles className="w-5 h-5 animate-pulse" />
           </motion.div>
-          
+
           <motion.h1
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -49,16 +49,16 @@ export default function HeroSection() {
           >
             Spudway To <br className="hidden lg:block" /> Heaven
           </motion.h1>
-          
+
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.4 }}
             className="text-xl sm:text-2xl text-[var(--foreground)] opacity-90 max-w-2xl mx-auto lg:mx-0 mt-4"
           >
-            Experience the ultimate cosmic Kumpir-Style Loaded Potatoes and mind-bending Cali Burritos. A stairway of crispy potato wedges leading up to heavily loaded, transcendent flavors.
+            Experience the ultimate cosmic Kumpir-Style Loaded Potatoes and mind-bending Cali Burritos.
           </motion.p>
-          
+
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
