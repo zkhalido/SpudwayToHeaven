@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #11091a; /* Deep cosmic purple */
+  --foreground: #f0e6d2; /* Vintage paper cream */
+  --primary: #ff5c00; /* Kumpir orange glow */
+  --secondary: #9d4edd; /* Psychedelic purple */
+  --accent: #00b4d8; /* Iznik blue */
+  --destructive: #d90429;
+  
+  --font-space-grotesk: var(--font-space-grotesk);
+  --font-inter: var(--font-inter);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-space-grotesk);
+}
+
+@layer utilities {
+  .grainy-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+  
+  .groovy-text-glow {
+    text-shadow: 0 0 10px var(--primary), 0 0 20px var(--secondary);
+    animation: pulse-glow 3s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes pulse-glow {
+  0% { text-shadow: 0 0 10px var(--primary), 0 0 20px var(--secondary); }
+  100% { text-shadow: 0 0 20px var(--primary), 0 0 40px var(--secondary), 0 0 60px var(--accent); }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter), sans-serif;
+  overflow-x: hidden;
+}
